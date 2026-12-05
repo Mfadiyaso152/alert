@@ -1,19 +1,24 @@
 import React from 'react';
-import { Language } from '../types/alert';
+import { Language, SectionId } from '../types/alert';
 import { UI_COPY } from '../data/content';
 import { AlertLogo } from './AlertLogo';
 
 interface FooterProps {
   lang: Language;
   onToggleLanguage: () => void;
+  onNavigate: (id: SectionId) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
-  const navItems = [
-    { href: '#home', label: UI_COPY.nav.home[lang] },
-    { href: '#about', label: UI_COPY.nav.about[lang] },
-    { href: '#guide', label: UI_COPY.nav.guide[lang] },
-    { href: '#get-involved', label: UI_COPY.nav.getInvolved[lang] },
+export const Footer: React.FC<FooterProps> = ({
+  lang,
+  onToggleLanguage,
+  onNavigate,
+}) => {
+  const navItems: { id: SectionId; href: string; label: string }[] = [
+    { id: 'home', href: '#home', label: UI_COPY.nav.home[lang] },
+    { id: 'about', href: '#about', label: UI_COPY.nav.about[lang] },
+    { id: 'guide', href: '#guide', label: UI_COPY.nav.guide[lang] },
+    { id: 'get-involved', href: '#get-involved', label: UI_COPY.nav.getInvolved[lang] },
   ];
 
   return (
@@ -21,7 +26,15 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#DCE3EA]">
           <div className="md:col-span-5">
-            <a href="#home" aria-label="ALERT" className="inline-block">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
+              aria-label="ALERT"
+              className="inline-block"
+            >
               <AlertLogo height={26} />
             </a>
             <p className="mt-4 text-sm sm:text-base font-bold text-[#0A3B58]">
@@ -48,9 +61,13 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
             </h3>
             <ul className="space-y-2.5 text-sm text-[#4B5E6F]">
               {navItems.map((item) => (
-                <li key={item.href}>
+                <li key={item.id}>
                   <a
                     href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.id);
+                    }}
                     className="hover:text-[#0A3B58] transition-colors"
                   >
                     {item.label}

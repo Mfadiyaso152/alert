@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Language } from '../types/alert';
 import { UI_COPY } from '../data/content';
 
@@ -6,13 +7,21 @@ interface AboutSectionProps {
   lang: Language;
 }
 
+const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
   return (
     <section id="about" className="bg-[#F8FAFC] py-16 sm:py-24 border-b border-[#DCE3EA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Purpose, Vision & Mission Column */}
-          <div className="lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: easeOutExpo }}
+            className="lg:col-span-5"
+          >
             <p className="text-xs sm:text-sm font-semibold text-[#D97706] mb-3">
               {UI_COPY.about.kicker[lang]}
             </p>
@@ -51,18 +60,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
                 {UI_COPY.about.independenceNote[lang]}
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* 5 Core Goals Numbered Editorial List */}
-          <div className="lg:col-span-7 bg-white rounded-lg border border-[#DCE3EA] p-6 sm:p-10">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: easeOutExpo }}
+            className="lg:col-span-7 bg-white rounded-lg border border-[#DCE3EA] p-6 sm:p-10"
+          >
             <h3 className="text-lg sm:text-xl font-bold text-[#0A3B58] pb-5 border-b border-[#DCE3EA]">
               {UI_COPY.about.goalsHeading[lang]}
             </h3>
 
             <ol className="divide-y divide-[#DCE3EA]">
-              {UI_COPY.about.goals.map((goal) => (
-                <li
+              {UI_COPY.about.goals.map((goal, idx) => (
+                <motion.li
                   key={goal.number}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: idx * 0.05,
+                    ease: easeOutExpo,
+                  }}
                   className="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6"
                 >
                   <span className="text-sm font-bold text-[#D97706] tabular-nums shrink-0">
@@ -76,10 +99,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
                       {goal.description[lang]}
                     </p>
                   </div>
-                </li>
+                </motion.li>
               ))}
             </ol>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

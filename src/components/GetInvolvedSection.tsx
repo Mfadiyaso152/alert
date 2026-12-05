@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { Check, Copy, Share2 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Language } from '../types/alert';
 import { SHARE_MESSAGES, UI_COPY } from '../data/content';
 
 interface GetInvolvedSectionProps {
   lang: Language;
 }
+
+const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const GetInvolvedSection: React.FC<GetInvolvedSectionProps> = ({ lang }) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -42,7 +45,13 @@ export const GetInvolvedSection: React.FC<GetInvolvedSectionProps> = ({ lang }) 
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
-        <div className="max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: easeOutExpo }}
+          className="max-w-2xl"
+        >
           <p className="text-xs sm:text-sm font-semibold text-[#D97706] mb-3">
             {UI_COPY.getInvolved.kicker[lang]}
           </p>
@@ -52,10 +61,16 @@ export const GetInvolvedSection: React.FC<GetInvolvedSectionProps> = ({ lang }) 
           <p className="mt-3 text-base text-[#4B5E6F] leading-relaxed">
             {UI_COPY.getInvolved.subtitle[lang]}
           </p>
-        </div>
+        </motion.div>
 
         {/* Share Awareness Messages */}
-        <div className="rounded-lg border border-[#DCE3EA] bg-white p-6 sm:p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.06, ease: easeOutExpo }}
+          className="rounded-lg border border-[#DCE3EA] bg-white p-6 sm:p-8"
+        >
           <div className="pb-6 border-b border-[#DCE3EA]">
             <h3 className="text-xl sm:text-2xl font-bold text-[#0A3B58]">
               {UI_COPY.getInvolved.shareTitle[lang]}
@@ -66,12 +81,21 @@ export const GetInvolvedSection: React.FC<GetInvolvedSectionProps> = ({ lang }) 
           </div>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SHARE_MESSAGES.map((item) => {
+            {SHARE_MESSAGES.map((item, idx) => {
               const isCopied = copiedId === item.id;
               return (
-                <div
+                <motion.div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-md border border-[#DCE3EA] bg-[#F8FAFC] p-5"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: idx * 0.06,
+                    ease: easeOutExpo,
+                  }}
+                  whileHover={{ y: -3 }}
+                  className="flex flex-col justify-between rounded-md border border-[#DCE3EA] bg-[#F8FAFC] p-5 transition-colors hover:border-[#0A3B58]/40"
                 >
                   <div>
                     <p className="text-xs font-bold text-[#D97706] mb-2">
@@ -83,8 +107,9 @@ export const GetInvolvedSection: React.FC<GetInvolvedSectionProps> = ({ lang }) 
                   </div>
 
                   <div className="mt-5 pt-4 border-t border-[#DCE3EA] flex items-center gap-2">
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => handleCopyShare(item.id, item.text[lang])}
                       className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded bg-white border border-[#DCE3EA] hover:border-[#0A3B58] text-xs font-semibold text-[#0A3B58] transition-colors cursor-pointer whitespace-nowrap"
                     >
@@ -101,22 +126,23 @@ export const GetInvolvedSection: React.FC<GetInvolvedSectionProps> = ({ lang }) 
                           <span>{UI_COPY.getInvolved.copyBtn[lang]}</span>
                         </>
                       )}
-                    </button>
+                    </motion.button>
 
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => handleNativeShare(item.text[lang])}
                       className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded bg-[#0A3B58] hover:bg-[#072A40] text-xs font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{UI_COPY.getInvolved.shareBtn[lang]}</span>
-                    </button>
+                    </motion.button>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
